@@ -156,7 +156,7 @@ Business Intelligence & Project Analytics Consultant
 
 Portfolio: https://nematullahamiri.github.io/  
 GitHub: https://github.com/NematullahAmiri  
-LinkedIn: [Add your LinkedIn profile URL]
+LinkedIn: https://www.linkedin.com/in/nematullah-amiri-pmp%C2%AE-mba-12b50941/
 
 ---
 
