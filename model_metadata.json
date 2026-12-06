@@ -1,0 +1,40 @@
+{
+    "project": "Financial Fraud Detection",
+    "model": "XGBoost Classifier",
+    "model_type": "Classification",
+    "dataset": "PaySim Synthetic Mobile Money Transactions",
+    "training_transactions": 733825,
+    "training_fraud_cases": 430,
+    "training_legitimate_cases": 733395,
+    "fraud_prevalence_percent": 0.05859707695976561,
+    "scale_pos_weight": 1705.5697674418604,
+    "input_features": [
+        "step",
+        "amount",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ],
+    "excluded_feature": "log_amount",
+    "preprocessing": {
+        "numerical": [
+            "step",
+            "amount"
+        ],
+        "numerical_transformation": "StandardScaler",
+        "categorical_indicators": [
+            "type_CASH_IN",
+            "type_CASH_OUT",
+            "type_DEBIT",
+            "type_PAYMENT",
+            "type_TRANSFER"
+        ],
+        "categorical_transformation": "Passthrough"
+    },
+    "training_period": "Steps 1-37",
+    "model_purpose": "Portfolio demonstration prototype",
+    "production_ready": false,
+    "created_utc": "2026-12-06T04:53:55.017361+00:00"
+}
