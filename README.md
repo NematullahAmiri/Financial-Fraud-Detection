@@ -10,11 +10,7 @@ An end-to-end machine learning project that analyzes financial transactions, ass
 
 ## 1. Project Overview
 
-Financial institutions process large volumes of transactions, making it difficult for investigation teams to review every transaction equally.
-
-This project demonstrates a machine learning approach to financial transaction risk scoring. It uses transaction characteristics to identify potentially suspicious activity and rank transactions according to their model-generated risk scores.
-
-The application provides an investigation prioritization workflow, allowing users to define an investigation capacity and focus attention on the highest-ranked transactions.
+Financial institutions process large volumes of transactions, making it difficult for investigation teams to review every transaction equally.This project demonstrates a machine learning approach to financial transaction risk scoring. It uses transaction characteristics to identify potentially suspicious activity and rank transactions according to their model-generated risk scores. The application provides an investigation prioritization workflow, allowing users to define an investigation capacity and focus attention on the highest-ranked transactions.
 
 ## 2. Business Problem
 
