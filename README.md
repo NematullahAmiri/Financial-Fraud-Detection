@@ -2,7 +2,7 @@
 
 An end-to-end machine learning project that analyzes financial transactions, assigns risk scores, and helps prioritize limited fraud investigation resources.
 
-**Live Application:** [Launch the Streamlit App](https://financial-fraud-detection-29bwve5fxwkkeimvmf9xne.streamlit.app/)
+**Live Application:** [Launch the Streamlit App](https://financial-fraud-detection-uysp8ce5kmcmqvi9arhxlz.streamlit.app/)
 
 **GitHub Repository:** [Financial-Fraud-Detection](https://github.com/NematullahAmiri/Financial-Fraud-Detection)
 
