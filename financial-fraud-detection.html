@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Financial Fraud Detection case study by Nematullah Amiri. An end-to-end machine learning solution for transaction risk scoring and investigation prioritization.">
+<title>Financial Fraud Detection | Nematullah Amiri</title>
+
+<style>
+:root {
+  --navy: #0b2345;
+  --blue: #1d4ed8;
+  --cyan: #38bdf8;
+  --text: #1e293b;
+  --muted: #64748b;
+  --light: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+  background: #f8fafc;
+}
+.container { width: min(1100px, 90%); margin: auto; }
+nav {
+  background: var(--navy);
+  color: white;
+  padding: 18px 0;
+}
+nav a { color: white; text-decoration: none; font-weight: 600; }
+.nav-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+.hero {
+  background: linear-gradient(120deg, #071a35, #123d75);
+  color: white;
+  padding: 55px 0;
+}
+.hero img {
+  width: 100%;
+  border-radius: 16px;
+  margin-top: 25px;
+  display: block;
+}
+.eyebrow {
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.15; margin: 12px 0; }
+.hero p { max-width: 800px; color: #dbeafe; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: bold;
+  text-decoration: none;
+}
+.btn.secondary { background: transparent; color: white; border: 1px solid #93c5fd; }
+section { padding: 48px 0; }
+section h2 { color: var(--navy); font-size: 1.8rem; margin-bottom: 12px; }
+.section-intro { color: var(--muted); max-width: 850px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(15,23,42,.05);
+}
+.metric { font-size: 2rem; font-weight: 800; color: var(--blue); }
+.metric-label { color: var(--muted); font-size: .9rem; }
+.content-card {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  margin-top: 20px;
+  box-shadow: 0 5px 20px rgba(15,23,42,.04);
+}
+ul { padding-left: 22px; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+th { background: #eff6ff; color: var(--navy); }
+.table-wrap { overflow-x: auto; }
+.note {
+  background: #eff6ff;
+  border-left: 4px solid var(--blue);
+  padding: 15px 18px;
+  border-radius: 5px;
+  margin-top: 20px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 28px 0;
+}
+footer a { color: #7dd3fc; }
+@media(max-width:600px) {
+  section { padding: 32px 0; }
+  th, td { padding: 9px; font-size: .85rem; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="index.html">Nematullah Amiri | Portfolio</a>
+    <a href="index.html#projects">← Back to Projects</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Machine Learning • Financial Analytics • Risk Intelligence</div>
+    <h1>Financial Fraud Detection & Investigation Prioritization</h1>
+    <p>
+      An end-to-end data science project demonstrating how machine learning
+      can assess transaction risk, rank suspicious activity, and support
+      investigation teams in allocating limited review resources.
+    </p>
+    <div class="actions">
+      <a class="btn" href="https://financial-fraud-detection-uysp8ce5kmcmqvi9arhxlz.streamlit.app/" target="_blank" rel="noopener noreferrer">Launch Live Application →</a>
+      <a class="btn secondary" href="https://github.com/NematullahAmiri/Financial-Fraud-Detection" target="_blank" rel="noopener noreferrer">View GitHub Repository →</a>
+    </div>
+    <img
+      src="https://raw.githubusercontent.com/NematullahAmiri/Financial-Fraud-Detection/main/images/financial-fraud-detection-banner.png"
+      alt="Financial Fraud Detection project banner">
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="container">
+    <h2>1. Project at a Glance</h2>
+    <p class="section-intro">
+      The project uses the PaySim synthetic mobile money dataset to develop
+      and evaluate transaction risk models and a practical investigation
+      prioritization application.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="metric">1.05M</div>
+        <div class="metric-label">Transactions analyzed</div>
+      </div>
+      <div class="card">
+        <div class="metric">1,142</div>
+        <div class="metric-label">Fraud cases in the dataset</div>
+      </div>
+      <div class="card">
+        <div class="metric">0.11%</div>
+        <div class="metric-label">Fraud prevalence</div>
+      </div>
+      <div class="card">
+        <div class="metric">4</div>
+        <div class="metric-label">Core model families compared</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f1f5f9;">
+  <div class="container">
+    <h2>2. Business Problem</h2>
+    <div class="content-card">
+      Financial institutions process large volumes of transactions, while
+      fraudulent activity may represent only a very small share of total
+      activity. Reviewing every transaction with the same level of attention
+      is inefficient when investigation resources are limited.
+      <h3>Business objective</h3>
+      Develop an analytical prototype that assigns transaction risk scores
+      and prioritizes potentially suspicious transactions for human review.
+      <h3>Key business questions</h3>
+      <ul>
+        <li>Can machine learning identify patterns associated with fraudulent transactions?</li>
+        <li>How do different models perform under severe class imbalance?</li>
+        <li>Which transactions should be reviewed first when investigation capacity is limited?</li>
+        <li>How can model outputs be presented through an accessible decision-support application?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>3. Data Understanding</h2>
+    <div class="content-card">
+      The analysis uses the PaySim synthetic mobile money transaction dataset.
+      It contains 1,048,575 transactions and 11 original variables.
+      <div class="table-wrap">
+        <table>
+          <tr><th>Dataset characteristic</th><th>Value</th></tr>
+          <tr><td>Total transactions</td><td>1,048,575</td></tr>
+          <tr><td>Fraudulent transactions</td><td>1,142</td></tr>
+          <tr><td>Legitimate transactions</td><td>1,047,433</td></tr>
+          <tr><td>Fraud prevalence</td><td>Approximately 0.11%</td></tr>
+          <tr><td>Class imbalance</td><td>Approximately 917 legitimate transactions per fraud case</td></tr>
+        </table>
+      </div>
+      <h3>Data preparation decisions</h3>
+      <ul>
+        <li>Assessed data quality, duplicates, missing values, and variable distributions.</li>
+        <li>Reviewed transaction types and fraud distribution.</li>
+        <li>Excluded account identifiers and balance variables from the deployed feature set.</li>
+        <li>Excluded the original flag variable because it contained no useful variation.</li>
+        <li>Used transaction time step, amount, and transaction type information in the deployed model.</li>
+      </ul>
+      <div class="note">
+        <strong>Important:</strong> PaySim is synthetic data. It does not represent
+        actual bank customer transactions or establish real-world fraud performance.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f1f5f9;">
+  <div class="container">
+    <h2>4. Analytical Methodology</h2>
+    <div class="content-card">
+      The project followed an end-to-end data science workflow:
+      <ol>
+        <li>Business problem understanding</li>
+        <li>Data understanding and quality assessment</li>
+        <li>Exploratory data analysis</li>
+        <li>Data preparation and feature engineering</li>
+        <li>Model development and comparison</li>
+        <li>Model evaluation under class imbalance</li>
+        <li>Risk scoring and investigation prioritization</li>
+        <li>Application development and deployment</li>
+      </ol>
+      <h3>Temporal evaluation design</h3>
+      <p>
+        A time-based split was used rather than a random split. Training data
+        covered steps 1–37 (733,825 transactions), while the test period
+        covered steps 38–95 (314,750 transactions).
+      </p>
+      <p>
+        This design evaluates models on later transaction periods, although
+        further validation on independent institutional data would still be required.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>5. Model Development & Evaluation</h2>
+    <p class="section-intro">
+      Logistic Regression, Decision Tree, Random Forest, and XGBoost were
+      evaluated. Because fraud is rare, accuracy alone is not sufficient
+      to assess model usefulness.
+    </p>
+    <div class="content-card">
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Model</th>
+            <th>Test Recall</th>
+            <th>Test PR-AUC</th>
+            <th>Top-100 fraud cases detected</th>
+          </tr>
+          <tr>
+            <td>Random Forest</td>
+            <td>0.29</td>
+            <td>0.24</td>
+            <td>17</td>
+          </tr>
+          <tr>
+            <td>XGBoost</td>
+            <td>0.42</td>
+            <td>0.16</td>
+            <td>19</td>
+          </tr>
+          <tr>
+            <td>Decision Tree</td>
+            <td>0.71</td>
+            <td>0.14</td>
+            <td>38</td>
+          </tr>
+        </table>
+      </div>
+      <div class="note">
+        The deployed application uses the final XGBoost pipeline. The
+        Decision Tree detected more fraud cases within the evaluated
+        top-100 investigation budget, while Random Forest achieved the
+        highest reported PR-AUC. Model choice therefore depends on
+        operational priorities and investigation capacity.
+      </div>
+      <p>
+        Precision, recall, F1-score, and Precision-Recall AUC were considered
+        because the dataset has a severe class imbalance. A high overall
+        accuracy can be misleading when fraudulent transactions are rare.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f1f5f9;">
+  <div class="container">
+    <h2>6. Application & Decision Support</h2>
+    <div class="content-card">
+      The Streamlit application turns the trained XGBoost pipeline into
+      an interactive transaction risk-scoring workflow.
+      <ul>
+        <li>Upload a compatible transaction CSV file.</li>
+        <li>Validate required input fields.</li>
+        <li>Generate model-based risk scores.</li>
+        <li>Rank transactions by risk score.</li>
+        <li>Set an investigation capacity.</li>
+        <li>Generate a prioritized investigation queue.</li>
+        <li>Download scored transaction results.</li>
+      </ul>
+      <h3>Required input columns</h3>
+      <p><code>step</code>, <code>amount</code>, and <code>type</code>.
+      An optional <code>transaction_id</code> can be supplied.</p>
+      <p>
+        The application supports CASH_IN, CASH_OUT, DEBIT, PAYMENT,
+        and TRANSFER transaction types.
+      </p>
+      <a class="btn" href="https://financial-fraud-detection-uysp8ce5kmcmqvi9arhxlz.streamlit.app/" target="_blank" rel="noopener noreferrer">Try the Streamlit Application →</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>7. Application Screenshots</h2>
+    <p class="section-intro">
+      Selected views of the deployed transaction risk-scoring and
+      investigation prioritization application.
+    </p>
+    <div class="gallery">
+      <img src="https://raw.githubusercontent.com/NematullahAmiri/Financial-Fraud-Detection/main/images/application_dashboard.png" alt="Application dashboard">
+      <img src="https://raw.githubusercontent.com/NematullahAmiri/Financial-Fraud-Detection/main/images/transaction_risk_scoring.png" alt="Transaction risk scoring results">
+      <img src="https://raw.githubusercontent.com/NematullahAmiri/Financial-Fraud-Detection/main/images/investigation_prioritization.png" alt="Investigation prioritization interface">
+    </div>
+  </div>
+</section>
+
+<section style="background:#f1f5f9;">
+  <div class="container">
+    <h2>8. Business Recommendations</h2>
+    <div class="content-card">
+      <ul>
+        <li><strong>Risk-based screening:</strong> Use model scores to help identify transactions for further review.</li>
+        <li><strong>Capacity-aware prioritization:</strong> Align the investigation queue with available review resources.</li>
+        <li><strong>Human oversight:</strong> Treat model outputs as decision-support signals, not automatic fraud determinations.</li>
+        <li><strong>Institutional validation:</strong> Evaluate the approach using representative, appropriately governed transaction data before operational adoption.</li>
+        <li><strong>Ongoing monitoring:</strong> Monitor data quality, model performance, false positives, and changes in transaction patterns.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>9. Limitations & Responsible Use</h2>
+    <div class="content-card">
+      <ul>
+        <li>The project uses synthetic PaySim data and has not been validated on real financial institution data.</li>
+        <li>Model performance may not transfer to other institutions or transaction environments.</li>
+        <li>Risk scores are model-generated scores, not calibrated probabilities of fraud.</li>
+        <li>A high risk score does not prove that a transaction is fraudulent.</li>
+        <li>Human investigation and independent verification remain necessary.</li>
+        <li>The application is a portfolio prototype, not a production banking integration. Do not upload confidential customer or financial data.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f1f5f9;">
+  <div class="container">
+    <h2>10. Project Resources</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Source Code & Documentation</h3>
+        <p>Explore the notebooks, model pipeline, reports, and application code.</p>
+        <a href="https://github.com/NematullahAmiri/Financial-Fraud-Detection" target="_blank" rel="noopener noreferrer">GitHub Repository →</a>
+      </div>
+      <div class="card">
+        <h3>Interactive Application</h3>
+        <p>Explore the transaction scoring and investigation prioritization workflow.</p>
+        <a href="https://financial-fraud-detection-uysp8ce5kmcmqvi9arhxlz.streamlit.app/" target="_blank" rel="noopener noreferrer">Launch Application →</a>
+      </div>
+      <div class="card">
+        <h3>Professional Portfolio</h3>
+        <p>Return to the main portfolio to explore other analytics projects and services.</p>
+        <a href="index.html">Back to Portfolio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Nematullah Amiri | Data Scientist & Analytics Consultant</p>
+    <p><a href="index.html">Portfolio Home</a> |
+       <a href="https://www.linkedin.com/in/nematullah-amiri-12b50941" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+       <a href="https://github.com/NematullahAmiri" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
